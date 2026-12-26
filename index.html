@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Candra & Seli</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#18233f;--maroon:#6b1620;--cream:#efe7d4;--gold:#b8944f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 18px/1.5 'Cormorant Garamond',serif;color:var(--navy);background:var(--navy);text-align:center}
+main{max-width:430px;margin:auto;overflow:hidden;background:linear-gradient(90deg,var(--navy) 24%,#e6dccb 24%)}
+section{position:relative;margin:0 22px;padding:36px 20px;background:var(--cream);box-shadow:0 4px 14px #0005;border-bottom:3px dashed #e6dccb}
+section::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);pointer-events:none}
+h1,h2,h3{font-family:'Great Vibes',cursive;font-weight:400;color:var(--maroon);line-height:1.2}
+h1{font-size:52px}h2{font-size:38px;margin-bottom:12px}h3{font-size:30px}
+img{max-width:100%;display:block;margin:12px auto}
+.polaroid{width:75%;background:#fff;padding:8px 8px 32px;transform:rotate(-3deg);box-shadow:0 4px 10px #0004}
+.barcode{height:46px;width:70%;margin:14px auto;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 5px,#222 5px 9px,transparent 9px 11px)}
+.vinyl{position:absolute;right:-18px;top:-18px;z-index:2;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 26%,#2a1b14 27% 40%,#46302a 42%,#1d120d 45%);display:grid;place-items:center;color:var(--maroon);font-size:12px}
+.star{position:absolute;left:-14px;top:45%;font-size:42px;color:#9a9a9a;text-shadow:1px 2px #444}
+button,.btn{display:inline-block;position:relative;margin:10px 4px;padding:10px 20px;background:var(--maroon);color:var(--cream);border:1px solid var(--gold);border-radius:30px;font:700 16px 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+#count{display:flex;justify-content:center;gap:8px}
+#count div{background:var(--navy);color:var(--cream);width:68px;padding:8px}
+#count b{display:block;font-size:26px}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeri img{margin:0;width:100%;height:190px;object-fit:cover;border:5px solid #fff}
+input,textarea,select{position:relative;width:100%;margin:5px 0;padding:10px;border:1px solid var(--gold);font:inherit;background:#fffaf0}
+#list p{text-align:left;border-bottom:1px solid var(--gold);padding:8px 0}
+iframe{position:relative;width:100%;height:230px;border:0}
+#cover{position:fixed;inset:0;z-index:9;background:var(--navy);display:grid;place-items:center;overflow:auto}
+#cover section{width:min(88%,360px);margin:30px auto}
+#musik{position:fixed;right:14px;bottom:14px;z-index:5;display:none}
+.thanks{transform:rotate(180deg);letter-spacing:4px;font-family:monospace}
+</style>
+<style>
+/* dekorasi scrapbook */
+main{background:linear-gradient(90deg,#18233f 24%,transparent 24%),repeating-radial-gradient(circle at 70% 30%,#e9dfcc 0 2px,#e2d6c0 3px 5px)}
+section{margin:0 24px 26px;padding:52px 22px 40px;background:radial-gradient(#b8944f22 1px,transparent 1.5px) 0 0/9px 9px,#f4edde;border:0;box-shadow:0 8px 18px #0007;transform:rotate(-.6deg)}
+main section:nth-of-type(even){transform:rotate(.6deg)}
+section::before{border:3px double #b8944f}
+section::after{content:"";position:absolute;top:-10px;left:50%;width:110px;height:26px;margin-left:-55px;background:#6b1620cc;transform:rotate(-3deg);clip-path:polygon(0 0,100% 8%,95% 50%,100% 100%,0 92%,5% 50%)}
+#cover{background:radial-gradient(circle,#2b3a63,#111a30)}
+h1,h2,h3{text-shadow:1px 1px 0 #d9bd7e}
+h2::after{content:"\2726";display:block;font-size:14px;color:#b8944f}
+.polaroid{position:relative;box-shadow:0 8px 16px #0006;outline:1px solid #b8944f;outline-offset:4px}
+.galeri img{transform:rotate(-2deg);box-shadow:0 4px 8px #0005;border-width:5px 5px 18px}
+.galeri img:nth-child(even){transform:rotate(2.5deg)}
+#count div{background:#6b1620;border:2px solid #b8944f;border-radius:50% 50% 8px 8px}
+.stiker{position:absolute;z-index:3;width:84px;pointer-events:none;filter:drop-shadow(2px 4px 3px #0006)}
+.emo{display:inline-block;font-size:1.35em;line-height:1;vertical-align:middle;margin-right:6px;text-shadow:none;filter:drop-shadow(0 2px 1px #0006) drop-shadow(0 6px 5px #0004)}
+h2 .emo{display:block;font-size:52px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+
+<div id="cover"><section>
+  <div class="vinyl">2027</div>
+  <h3>Undangan Pernikahan</h3>
+  <p>Kepada Yth. <span id="tamu">Tamu Undangan</span></p>
+  <div class="barcode"></div>
+  <img class="polaroid" data-foto="foto1" alt="Candra dan Seli">
+  <h1>Candra &amp; Seli</h1>
+  <p>Sabtu, 13 Maret 2027</p>
+  <button id="buka"><span class="emo">💌</span> Buka undangan</button>
+</section></div>
+
+<button id="musik">♫ Musik</button>
+<audio id="lagu" src="lagu.mp3" loop></audio>
+
+<main>
+<section>
+  <div class="barcode"></div>
+  <p>Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+  <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i pada pernikahan putra-putri kami.</p>
+  <img class="polaroid" data-foto="pria,foto2" alt="Mempelai pria">
+  <h2>Anugrah Candra Perwira</h2>
+  <p>Putra Bapak Saryanto &amp; Ibu Wati Anggraeni</p>
+  <h1>&amp;</h1>
+  <img class="polaroid" data-foto="wanita,foto5" alt="Mempelai wanita">
+  <h2>Seli Sri Andini</h2>
+  <p>Putri Bapak Dadang &amp; Ibu Popon</p>
+</section>
+
+<section>
+  <span class="star">★</span>
+  <h2>Menuju hari bahagia</h2>
+  <div id="count"></div>
+  <h2><span class="emo">💍</span> Akad nikah</h2>
+  <p><b>Sabtu, 13 Maret 2027</b><br>08.00 WIB s.d. selesai</p>
+  <h2><span class="emo">🥂</span> Resepsi</h2>
+  <p><b>Sabtu, 13 Maret 2027</b><br>10.00 - 15.00 WIB</p>
+  <p>Kediaman mempelai wanita<br>Kp. Cileutik RT 004/RW 002, Ds. Cigunung, Kec. Parungponteng, Kab. Tasikmalaya</p>
+  <iframe loading="lazy" title="Peta lokasi" src="https://maps.google.com/maps?q=-7.4938369,108.1091583&z=16&output=embed"></iframe>
+  <a class="btn" id="maps" target="_blank"><span class="emo">📍</span> Buka Google Maps</a>
+</section>
+
+<section>
+  <h2><span class=</span> Gallery of Memories </h2>
+  <div class="galeri" id="galeri"></div>
+</section>
+
+<section>
+  <h2><span class="emo">🤍</span> Ucapan &amp; doa</h2>
+  <input id="unama" placeholder="Nama" maxlength="50">
+  <textarea id="upesan" placeholder="Tulis ucapan dan doa" maxlength="300" rows="3"></textarea>
+  <button id="kirim">Kirim ucapan</button>
+  <p id="status"></p>
+  <div id="list"></div>
+</section>
+
+<section>
+  <h2>Amplop digital</h2>
+  <p>BCA<br><b>2430117435</b><br>a.n. Anugrah Candra</p>
+  <button data-salin="2430117435">Salin nomor BCA</button>
+  <p>BRI<br><b>205801017750504</b><br>a.n. Seli Sri Andini</p>
+  <button data-salin="205801017750504">Salin nomor BRI</button>
+  <img data-foto="qris" alt="QRIS">
+</section>
+
+<section>
+  <p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberi doa restu.</p>
+  <h1>Candra &amp; Seli</h1>
+  <p class="thanks">THANK YOU!</p>
+</section>
+</main>
+
+<script>
+// ISI DI SINI
+const LINK_MAPS = "https://www.google.com/maps/search/?api=1&query=-7.4938369,108.1091583&query_place_id=ChIJewlRawD9ZS4Ra_QXdcB4GSY";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTKLqM-2izmYwnbVNW5-tZq2cUNkj20jKeukwkf953NmyTuurnu3j1b3JSSVSDp7pt/exec";  // URL Web App dari Apps Script
+
+const $ = id => document.getElementById(id);
+
+// foto: otomatis mencoba beberapa nama dan ekstensi
+function muat(img){
+  const daftar = img.dataset.foto.split(",").flatMap(n => ["jpg","jpeg","png","JPG"].map(e => `image/${n}.${e}`));
+  let i = 0;
+  img.onerror = () => ++i < daftar.length ? img.src = daftar[i] : img.style.display = "none";
+  img.src = daftar[0];
+}
+for(let i = 1; i <= 10; i++){
+  const g = document.createElement("img");
+  g.dataset.foto = "foto" + i;
+  g.alt = "Foto prewedding " + i;
+  $("galeri").append(g);
+}
+document.querySelectorAll("[data-foto]").forEach(muat);
+
+// nama tamu: index.html?to=Budi
+$("tamu").textContent = new URLSearchParams(location.search).get("to") || "Tamu Undangan";
+
+$("buka").onclick = () => {
+  $("cover").style.display = "none";
+  $("musik").style.display = "block";
+  $("lagu").play().catch(() => {});
+};
+$("musik").onclick = () => $("lagu").paused ? $("lagu").play() : $("lagu").pause();
+
+function hitung(){
+  const s = Math.max(0, Math.floor((new Date("2027-03-13T08:00:00+07:00") - Date.now()) / 1000));
+  const data = [[s/86400,"Hari"],[s/3600%24,"Jam"],[s/60%60,"Menit"],[s%60,"Detik"]];
+  $("count").innerHTML = data.map(([v,l]) => `<div><b>${Math.floor(v)}</b>${l}</div>`).join("");
+}
+hitung(); setInterval(hitung, 1000);
+
+$("maps").href = LINK_MAPS || "https://www.google.com/maps/search/?api=1&query=Kp+Cileutik+Cigunung+Parungponteng+Tasikmalaya";
+
+
+function tampil(nama, pesan){
+  const p = document.createElement("p"), b = document.createElement("b");
+  b.textContent = nama;
+  p.append(b, document.createElement("br"), pesan);
+  $("list").prepend(p);
+}
+if(SCRIPT_URL) fetch(SCRIPT_URL).then(r => r.json()).then(d => d.forEach(x => tampil(x.nama, x.pesan)))
+  .catch(() => $("status").textContent = "Ucapan belum bisa dimuat.");
+
+$("kirim").onclick = async () => {
+  const nama = $("unama").value.trim(), pesan = $("upesan").value.trim();
+  if(!nama || !pesan) return $("status").textContent = "Isi nama dan ucapan dulu.";
+  if(!SCRIPT_URL) return $("status").textContent = "Buku ucapan belum aktif.";
+  $("kirim").disabled = true;
+  try{
+    const r = await fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify({nama, pesan})});
+    if(!(await r.json()).ok) throw 0;
+    tampil(nama, pesan);
+    $("upesan").value = "";
+    $("status").textContent = "Ucapan terkirim.";
+  }catch(e){ $("status").textContent = "Gagal mengirim, coba lagi."; }
+  $("kirim").disabled = false;
+};
+
+document.querySelectorAll("[data-salin]").forEach(t => t.onclick = () =>
+  navigator.clipboard.writeText(t.dataset.salin)
+    .then(() => t.textContent = "Nomor tersalin")
+    .catch(() => t.textContent = "Salin manual ya"));
+</script>
+<script>
+// stiker
+const gambar = {
+ kamera:'<rect x="4" y="22" width="92" height="58" rx="6" fill="#2a2320"/><path d="M4 28h92v14H4zM30 22l6-10h28l6 10z" fill="#cfc6b4"/><circle cx="50" cy="55" r="22" fill="#cfc6b4"/><circle cx="50" cy="55" r="15" fill="#18233f"/><circle cx="45" cy="50" r="4" fill="#fff"/>',
+ bintang:'<path d="M50 4l12 32 34 2-27 21 10 34-29-20-29 20 10-34L4 38l34-2z" fill="#c9c9cf" stroke="#fff" stroke-width="3"/>',
+ nada:'<path d="M0 62q25-30 50 0t50-6" fill="none" stroke="#b8944f" stroke-width="3"/><path d="M28 60V22l40-8v38" fill="none" stroke="#6b1620" stroke-width="5"/><circle cx="20" cy="60" r="9" fill="#6b1620"/><circle cx="60" cy="52" r="9" fill="#6b1620"/>'
+};
+function tempel(sec, nama, posisi){
+  sec.insertAdjacentHTML("beforeend", `<svg class="stiker" style="${posisi}" viewBox="0 0 100 100" aria-hidden="true">${gambar[nama]}</svg>`);
+}
+const bagian = document.querySelectorAll("section");
+tempel(bagian[0], "kamera", "left:-18px;top:-26px;transform:rotate(-14deg)");
+tempel(bagian[0], "bintang", "right:-12px;bottom:40px;width:50px");
+document.querySelectorAll("main section").forEach((sec, i) => {
+  const nama = ["nada","bintang","kamera"][i % 3];
+  tempel(sec, nama, (i % 2 ? "left:-20px" : "right:-18px") + ";bottom:-20px;width:70px;transform:rotate(" + (i % 2 ? -12 : 12) + "deg)");
+});
+</script>
+</body>
+</html>
