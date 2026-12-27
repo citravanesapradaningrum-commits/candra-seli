@@ -31,7 +31,7 @@ iframe{position:relative;width:100%;height:230px;border:0}
 #cover{position:fixed;inset:0;z-index:9;background:var(--navy);display:grid;place-items:center;overflow:auto}
 #cover section{width:min(88%,360px);margin:30px auto}
 #musik{position:fixed;right:14px;bottom:14px;z-index:5;display:none}
-.thanks{transform:rotate(180deg);letter-spacing:4px;font-family:monospace}
+.thanks{letter-spacing:4px;font-family:monospace}
 </style>
 <style>
 /* dekorasi scrapbook */
@@ -50,6 +50,8 @@ h2::after{content:"\2726";display:block;font-size:14px;color:#b8944f}
 .stiker{position:absolute;z-index:3;width:84px;pointer-events:none;filter:drop-shadow(2px 4px 3px #0006)}
 .emo{display:inline-block;font-size:1.35em;line-height:1;vertical-align:middle;margin-right:6px;text-shadow:none;filter:drop-shadow(0 2px 1px #0006) drop-shadow(0 6px 5px #0004)}
 h2 .emo{display:block;font-size:52px;margin:0 auto 6px}
+.muncul{opacity:0;translate:0 60px;scale:.95;transition:opacity .9s ease,translate .9s ease,scale .9s ease}
+.muncul.tampak{opacity:1;translate:0 0;scale:1}
 </style>
 </head>
 <body>
@@ -96,8 +98,18 @@ h2 .emo{display:block;font-size:52px;margin:0 auto 6px}
 </section>
 
 <section>
-  <h2><span class=</span> Gallery of Memories </h2>
+  <h2><span class="emo"></span> Gallery of Memories</h2>
   <div class="galeri" id="galeri"></div>
+</section>
+
+<section>
+  <h2> Konfirmasi kehadiran</h2>
+  <input id="hnama" placeholder="Nama" maxlength="50">
+  <select id="hstatus"><option value="ya">Insya Allah hadir</option><option value="">Maaf, belum bisa hadir</option></select>
+  <select id="hjumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option></select>
+  <button id="hkirim">Kirim konfirmasi</button>
+  <p id="hinfo"></p>
+  <p><b id="hrekap"></b></p>
 </section>
 
 <section>
@@ -128,7 +140,7 @@ h2 .emo{display:block;font-size:52px;margin:0 auto 6px}
 <script>
 // ISI DI SINI
 const LINK_MAPS = "https://www.google.com/maps/search/?api=1&query=-7.4938369,108.1091583&query_place_id=ChIJewlRawD9ZS4Ra_QXdcB4GSY";
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTKLqM-2izmYwnbVNW5-tZq2cUNkj20jKeukwkf953NmyTuurnu3j1b3JSSVSDp7pt/exec";  // URL Web App dari Apps Script
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2udo_okFw48Xjg0JN_3DxABgD_m3xlljUL09e6EN1cXKG2cKBI-bjjHzlKpQulJND/exec";  // URL Web App dari Apps Script
 
 const $ = id => document.getElementById(id);
 
@@ -213,6 +225,38 @@ document.querySelectorAll("main section").forEach((sec, i) => {
   const nama = ["nada","bintang","kamera"][i % 3];
   tempel(sec, nama, (i % 2 ? "left:-20px" : "right:-18px") + ";bottom:-20px;width:70px;transform:rotate(" + (i % 2 ? -12 : 12) + "deg)");
 });
+</script>
+<script>
+// konfirmasi kehadiran
+(() => {
+  const el = id => document.getElementById(id);
+  const tampilRekap = r => el("hrekap").textContent = `${r.hadir} orang akan hadir · ${r.tidak} berhalangan`;
+  el("hnama").value = new URLSearchParams(location.search).get("to") || "";
+  fetch(SCRIPT_URL + "?mode=hadir").then(r => r.json()).then(tampilRekap).catch(() => {});
+  el("hkirim").onclick = async () => {
+    const nama = el("hnama").value.trim();
+    if(!nama) return el("hinfo").textContent = "Isi nama dulu.";
+    el("hkirim").disabled = true;
+    try{
+      const r = await fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify({tipe:"hadir", nama, hadir: !!el("hstatus").value, jumlah: el("hjumlah").value})});
+      const d = await r.json();
+      if(!d.rekap) throw 0;
+      tampilRekap(d.rekap);
+      el("hinfo").textContent = "Terima kasih, konfirmasimu tercatat.";
+    }catch(e){ el("hinfo").textContent = "Gagal mengirim, coba lagi."; }
+    el("hkirim").disabled = false;
+  };
+})();
+</script>
+<script>
+// transisi saat scroll
+if("IntersectionObserver" in window){
+  const semua = document.querySelectorAll("main section");
+  semua.forEach(el => el.classList.add("muncul"));
+  const pantau = new IntersectionObserver(daftar => daftar.forEach(d =>
+    d.target.classList.toggle("tampak", d.isIntersecting)), {threshold:0, rootMargin:"0px 0px -60px 0px"});
+  document.getElementById("buka").addEventListener("click", () => semua.forEach(el => pantau.observe(el)));
+}
 </script>
 </body>
 </html>
